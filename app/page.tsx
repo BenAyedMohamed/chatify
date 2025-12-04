@@ -1,7 +1,8 @@
+// app/page.tsx
 'use client';
 
 import { motion } from 'framer-motion';
-import { MessageSquare, Shield, Zap, Sparkles } from 'lucide-react';
+import { MessageSquare, Shield, Zap } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function HomePage() {
@@ -74,12 +75,14 @@ export default function HomePage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <PersonaPreview
+              emoji=""
               name="Jack"
               role="Coach Sportif"
               gradient="from-blue-500 to-cyan-500"
               description="Expert en fitness, nutrition et performance"
             />
             <PersonaPreview
+              emoji=""
               name="Michelle"
               role="Styliste Mode"
               gradient="from-pink-500 to-purple-500"
@@ -92,7 +95,14 @@ export default function HomePage() {
   );
 }
 
-function FeatureCard({ icon, title, description, color }: any) {
+interface FeatureCardProps {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  color: string;
+}
+
+function FeatureCard({ icon, title, description, color }: FeatureCardProps) {
   return (
     <motion.div
       whileHover={{ y: -5 }}
@@ -107,17 +117,25 @@ function FeatureCard({ icon, title, description, color }: any) {
   );
 }
 
-function PersonaPreview({ emoji, name, role, gradient, description }: any) {
+interface PersonaPreviewProps {
+  emoji: string;
+  name: string;
+  role: string;
+  gradient: string;
+  description: string;
+}
+
+function PersonaPreview({ emoji, name, role, gradient, description }: PersonaPreviewProps) {
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
-      className="bg-white rounded-2xl p-6 shadow-xl text-center"
+      className="bg-white rounded-2xl p-6 shadow-xl"
     >
-      <div className={`text-6xl mb-4`}>{emoji}</div>
+      <div className="text-6xl mb-4">{emoji}</div>
       <h3 className={`text-2xl font-bold mb-1 bg-gradient-to-r ${gradient} bg-clip-text text-transparent`}>
         {name}
       </h3>
-      <p className="text-sm font-large text-gray-600 mb-2">{role}</p>
+      <p className="text-sm font-medium text-gray-600 mb-2">{role}</p>
       <p className="text-gray-700">{description}</p>
     </motion.div>
   );

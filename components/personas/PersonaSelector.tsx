@@ -27,7 +27,7 @@ export default function PersonaSelector({ onSelect, selectedPersona }: PersonaSe
                 : 'hover:shadow-2xl'
             }`}
             style={{
-              ringColor: isSelected ? persona.color : 'transparent',
+              ['--ring-color' as any]: isSelected ? persona.color : 'transparent',
             }}
           >
             <div className={`absolute inset-0 bg-gradient-to-br ${persona.bgGradient} opacity-10`} />

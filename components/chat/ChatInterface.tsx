@@ -196,7 +196,7 @@ export default function ChatInterface() {
             }}
             placeholder={`Discutez avec ${persona.name}...`}
             className="flex-1 resize-none rounded-lg border border-gray-300 p-3 focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition"
-            style={{ focusRingColor: persona.color }}
+            style={{ ['--ring-color' as any]: persona.color }}
             rows={1}
             disabled={isStreaming}
           />

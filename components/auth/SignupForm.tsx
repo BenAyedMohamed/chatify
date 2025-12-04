@@ -1,3 +1,4 @@
+// components/auth/SignupForm.tsx
 'use client';
 
 import { useState } from 'react';
@@ -33,8 +34,9 @@ export default function SignupForm() {
     try {
       await signUp(email, password);
       router.push('/chat');
-    } catch (err: any) {
-      setError(err.message || 'Erreur lors de l\'inscription');
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Erreur lors de l'inscription";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }

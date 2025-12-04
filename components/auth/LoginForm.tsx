@@ -1,3 +1,4 @@
+// components/auth/LoginForm.tsx
 'use client';
 
 import { useState } from 'react';
@@ -21,8 +22,9 @@ export default function LoginForm() {
     try {
       await signIn(email, password);
       router.push('/chat');
-    } catch (err: any) {
-      setError(err.message || 'Erreur de connexion');
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Erreur de connexion';
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -86,7 +88,7 @@ export default function LoginForm() {
         <p className="mt-6 text-center text-gray-600 text-sm">
           Pas encore de compte ?{' '}
           <a href="/auth/signup" className="text-blue-600 hover:underline font-medium">
-            S'inscrire
+            S&apos;inscrire
           </a>
         </p>
       </div>

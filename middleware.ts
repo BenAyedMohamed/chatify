@@ -59,12 +59,10 @@ export async function middleware(req: NextRequest) {
     data: { session },
   } = await supabase.auth.getSession()
 
-  // Protéger la route /chat
   if (req.nextUrl.pathname.startsWith('/chat') && !session) {
     return NextResponse.redirect(new URL('/auth/login', req.url))
   }
 
-  // Rediriger /auth vers /chat si déjà connecté
   if ((req.nextUrl.pathname.startsWith('/auth/login') || 
        req.nextUrl.pathname.startsWith('/auth/signup')) && session) {
     return NextResponse.redirect(new URL('/chat', req.url))

@@ -54,6 +54,7 @@ Réponds toujours en français avec sophistication et bienveillance.`,
     bgGradient: 'from-pink-500 to-purple-500'
   }
 };
+export type PersonaType = keyof typeof PERSONAS;
 
 export const getPersona = (id: PersonaType): Persona => {
   return PERSONAS[id];

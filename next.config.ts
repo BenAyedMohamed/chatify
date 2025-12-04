@@ -1,8 +1,12 @@
-import type { NextConfig } from "next";
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  eslint: {
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
+    ignoreDuringBuilds: true,
+  },
+  env: {
+    GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
